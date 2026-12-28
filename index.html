@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fillmore Burgers, concept website</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A sample 3D website by Sulthan. Swipe the trays, stack a Juicy Lucy, flip the menu.">
+<meta property="og:type" content="website"><meta property="og:title" content="Fillmore Burgers, concept website"><meta property="og:description" content="A sample 3D website by Sulthan. Swipe the trays, stack a Juicy Lucy, flip the menu."><meta property="og:url" content="https://sonusulthan332-ai.github.io/fillmore-concept/"><meta property="og:image" content="https://sonusulthan332-ai.github.io/fillmore-concept/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A full-screen 3D concept website for Fillmore Burgers in Panampilly Nagar, Kochi. Swipe trays, scroll to stack a Juicy Lucy, turn the menu book, load a scale, tear off signature posters and watch an order being packed. Royal blue, cream tiles, mustard and checks.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a38b0">
+<link rel="preload" href="vendor/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="track" aria-hidden="true"></div>
+<div id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <section id="combos" class="p" aria-label="Trays">
+    <div class="foot">
+      <div class="say"><b class="big" id="cG"></b><p id="cL"></p></div>
+      <div class="tabs" id="cT"></div>
+      <div class="buy"><b class="price" id="cP"></b><button class="btn" id="cA">Add to order</button></div>
+    </div>
+  </section>
+
+  <section id="burger" class="p dark" aria-label="The burger, layer by layer">
+    <div class="bText"><h2 id="bH"></h2><p id="bL"></p></div>
+    <ol id="bO"></ol>
+    <div class="buy" id="bB"><b class="price" id="bP"></b><button class="btn red" id="bA"></button></div>
+  </section>
+
+  <section id="menu" class="p" aria-label="Menu"><p class="hint" id="mH">Tap a dish to add it</p><div class="tabs" id="mT"></div></section>
+
+  <section id="range" class="p" aria-label="Range">
+    <header><div id="rT" role="tablist"></div><p>Six of each.<br>Tap one, it is yours.</p></header>
+    <div id="rG"></div>
+  </section>
+
+  <section id="tray" class="p dark" aria-label="Build a tray">
+    <header><h2 id="tH"></h2><p id="tL"></p></header>
+    <div id="tG"></div>
+    <div id="tS"><b class="big" id="tW"></b><p id="tM"></p><div><b id="tP"></b></div><div class="row"><button class="link" id="tC">Clear</button><button class="btn ink" id="tA">Add all of it</button></div></div>
+  </section>
+
+  <section id="offers" class="p" aria-label="Signatures">
+    <div id="oS"></div>
+    <button id="oR">Tear it off</button>
+    <div class="foot">
+      <div class="say"><b class="mid" id="oN"></b><p id="oL"></p></div>
+      <div id="oT"></div>
+      <div class="buy"><button class="btn" id="oA">Add to order</button></div>
+    </div>
+  </section>
+
+  <section id="bites" class="p" aria-label="Bites">
+    <div class="iText"><h2 id="iH"></h2><p id="iL"></p></div>
+    <div class="iBot"><div id="iT"></div><p class="tip">Tap a block and the whole wall turns.</p><div class="buy"><b class="price" id="iP"></b><button class="btn" id="iA">Add to order</button></div></div>
+  </section>
+
+  <section id="order" class="p" aria-label="Your order">
+    <div id="slip"><div class="in"><header><canvas id="sLogo" width="240" height="200"></canvas><span id="sN">Your order</span></header><h3 id="sD">All packed.</h3><ul id="sU"></ul><div class="sum"><span id="sG"></span><b class="price" id="sP"></b></div><p id="sNote"></p><div class="row"><a class="btn green" id="sWa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn red" id="sNew">New order</button></div></div></div>
+    <form id="form" autocomplete="on" novalidate>
+      <h2>Where is it going?</h2>
+      <div class="seg"><button type="button" id="fD" aria-pressed="true">Bring it here</button><button type="button" id="fK" aria-pressed="false">I will come</button></div>
+      <label for="fName">Name<input id="fName" name="name" autocomplete="name"></label>
+      <label for="fPhone">Phone<input id="fPhone" name="tel" inputmode="tel" autocomplete="tel"></label>
+      <label for="fAddr" id="fAL">Address<input id="fAddr" name="street-address" autocomplete="street-address"></label>
+      <p id="fE" role="alert"></p>
+      <button class="btn" id="fGo">Place order</button>
+    </form>
+  </section>
+
+  <section id="foot" class="p dark" aria-label="Footer">
+    <div class="fBar"><p id="fL"></p><nav id="fN"></nav><p id="fH"></p><button class="btn red" id="fO">Order now</button></div>
+  </section>
+
+  <div id="rail"></div>
+  <a id="logo" href="#combos" aria-label="Back to the top"><canvas width="400" height="330"></canvas></a>
+  <nav id="nav"><div id="links"></div><button id="more" class="tk" aria-expanded="false">Sections</button><button id="snd" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="on" d="M15 8.5a5 5 0 0 1 0 7M17.6 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="m16 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="cart" class="tk"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path id="hand" d="M12 12V5.500"/></svg><span id="cN">Order</span></button></nav>
+  <div id="sheet" hidden></div>
+  <div id="pick" role="dialog" aria-modal="true" aria-labelledby="pickT" hidden><div><h3 id="pickT"></h3><div id="pickB"></div><button class="link" id="pickX">Not now</button></div></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+</div>
+<div id="load"><div id="lg"><i class="crown"></i><div id="lw"></div><i class="base"></i></div><p id="lm" role="status">Heating the grill</p></div>
+<noscript>This page needs JavaScript to cook.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
